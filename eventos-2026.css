@@ -68,3 +68,45 @@ body{font:18px/1.65 var(--body);color:var(--ink);background:white}h1,h2,h3{font-
 .event-header .event-desktop-nav a.btn,.event-header .event-desktop-nav a.btn:hover{color:#fff}
 @media(max-width:900px){.home .contact .box{grid-template-columns:1fr;gap:30px}.quote-fields{gap:20px}.quote-fields label{font-size:15px}}
 @media(max-width:650px){.quote-fields{grid-template-columns:1fr;gap:19px}.quote-wide{grid-column:auto}.quote-form .btn{font-size:14px;line-height:1.5}.quote-form .fine{font-size:12px}.quote-fields>label,.quote-date{font-size:14px}.quote-form .quote-check{font-size:13px}.page-certificacoes .abertura{padding-block:38px}.certificate-years{gap:8px;margin-top:22px}.certificate-years a{padding:10px 14px;font-size:14px}}
+
+/* Microinterações premium: progressivas, sem dependências externas. */
+.eb-photo-dialog{border:0;border-radius:12px;background:#172750;color:white;padding:16px;max-width:min(94vw,1000px);max-height:92vh;width:max-content;overflow:auto;box-shadow:0 24px 80px #080f2a70}
+.eb-photo-dialog::backdrop{background:#080f2ad9}
+.eb-photo-dialog figure{margin:0;display:grid;gap:12px}
+.eb-photo-dialog img{display:block;width:auto;height:auto;max-width:min(86vw,950px);max-height:68vh;object-fit:contain;margin:auto;border-radius:5px}
+.eb-photo-dialog figcaption{max-width:70ch;margin:auto;font:400 16px/1.45 var(--body);text-align:center;color:#e9edfa}
+.eb-photo-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.eb-photo-controls button{border:1px solid #ffffff80;border-radius:6px;background:transparent;color:white;min-height:44px;min-width:44px;padding:8px 14px;font:600 16px var(--body);cursor:pointer}
+.eb-photo-controls button:focus-visible{outline:3px solid #f1c8b7;outline-offset:3px}
+.eb-photo-controls button:hover{background:#ffffff20}
+.eb-photo-index{font:500 14px var(--body);text-align:center;margin:8px 0 0}
+.eb-year-enhanced{position:relative;isolation:isolate}
+.eb-year-marker{position:absolute;top:0;left:0;border:2px solid #7896e1;border-radius:8px;pointer-events:none;z-index:1;box-sizing:border-box;opacity:0}
+.year-nav .eb-year-marker{border-radius:30px}
+.eb-year-enhanced a[aria-current="location"]{font-weight:700}
+.eb-proof-links{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.eb-proof-links a{font-size:15px}
+.eb-proof-links strong{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.eb-photo-dialog{padding:12px}.eb-photo-dialog img{max-width:86vw;max-height:66vh}.eb-photo-controls{gap:8px}}
+@keyframes eb-elastic{0%{scale:.95}55%{scale:1.035}100%{scale:1}}
+@keyframes eb-reveal{from{opacity:.65;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes eb-image-in{from{opacity:.3;scale:.98}to{opacity:1;scale:1}}
+@keyframes eb-shine{0%{transform:translateX(-150%)}100%{transform:translateX(350%)}}
+@keyframes eb-menu-grow{from{opacity:0;transform:scale(.88) translateY(-8px);clip-path:inset(0 0 70% 72% round 8px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 8px)}}
+@media(prefers-reduced-motion:no-preference){
+ .eb-elastic{animation:eb-elastic .36s cubic-bezier(.2,.7,.3,1.2)}
+ .eb-magnetic{translate:var(--eb-mx,0px) var(--eb-my,0px);transition:translate .2s ease-out,background .2s,color .2s,transform .2s,filter .2s}
+ .eb-scroll-in{animation:eb-reveal .55s ease-out both}
+ .eb-image-in{animation:eb-image-in .38s ease-out}
+ .eb-promo .eb-promo-discount{position:relative;overflow:hidden;isolation:isolate}
+ .eb-promo .eb-promo-discount::after{content:"";position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(105deg,transparent,#ffffff80,transparent);transform:translateX(-150%);pointer-events:none;animation:eb-shine 1.15s .45s ease-out 1}
+ .event-header .menu-panel:not([hidden]){animation:eb-menu-grow .27s cubic-bezier(.2,.8,.2,1) both;transform-origin:top right}
+ .eb-year-marker{transition:transform .25s ease,width .25s ease,height .25s ease,opacity .2s ease}
+ .eb-photo-dialog[open],.page-certificacoes dialog.ampliada[open]{animation:eb-image-in .23s ease-out}
+ .gallery a img,.event-photos a img,.page-certificacoes .item__img img{transition:transform .3s ease-out}
+ .gallery-details[open]>.gallery,.gallery-details[open]>.video-gallery{animation:eb-reveal .32s ease-out}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .gallery a:hover img,.event-photos a:hover img,.page-certificacoes .item__img:hover img{transform:scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){.eb-magnetic{translate:none!important}.eb-year-marker{transition:none!important}}
